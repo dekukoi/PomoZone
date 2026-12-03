@@ -2,6 +2,17 @@
 
 A calm, offline Android Pomodoro timer with an honest statistics dashboard. No accounts, no network, no points or gamification.
 
+## Screenshots
+
+| Theme | Timer | Stats |
+| --- | --- | --- |
+| Light | <img src="docs/media/timer-light.png" width="220" alt="Focus timer at 25 minutes in light mode"> | <img src="docs/media/stats-light.png" width="220" alt="Stats with focus totals, weekly bars, and a 12-week heatmap in light mode"> |
+| Dark | <img src="docs/media/timer-dark.png" width="220" alt="Focus timer at 25 minutes in dark mode"> | <img src="docs/media/stats-dark.png" width="220" alt="Stats with focus totals, weekly bars, and a 12-week heatmap in dark mode"> |
+
+The Stats screenshots show sample history loaded in the debug build.
+
+[Watch the demo (MP4)](docs/media/pomozone-demo.mp4) to see the focus timer start and pause, then watch the Stats dashboard fill with demo history.
+
 ## Features
 
 - **25 / 5 / 15 Pomodoro cycle:** 25-minute Focus blocks, 5-minute Short breaks, and a 15-minute Long break after every fourth completed Focus session.
