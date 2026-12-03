@@ -11,7 +11,9 @@ A calm, offline Android Pomodoro timer with an honest statistics dashboard. No a
 
 The Stats screenshots show sample history loaded in the debug build.
 
-[Watch the demo (MP4)](docs/media/pomozone-demo.mp4) to see the focus timer start and pause, then watch the Stats dashboard fill with demo history.
+## Demo
+
+<img src="docs/media/pomozone-demo.gif" width="280" alt="The focus timer starts and pauses, then the Stats dashboard fills with demo history">
 
 ## Features
 
