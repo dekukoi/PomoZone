@@ -22,6 +22,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -57,6 +58,7 @@ fun StatsScreen(
     StatsScreen(
         state = state,
         modifier = modifier,
+        onLoadDemoData = viewModel.onLoadDemoData,
     )
 }
 
@@ -64,6 +66,7 @@ fun StatsScreen(
 fun StatsScreen(
     modifier: Modifier = Modifier,
     state: StatsModel = StatsModel(),
+    onLoadDemoData: (() -> Unit)? = null,
 ) {
     Column(
         modifier = modifier
@@ -76,6 +79,16 @@ fun StatsScreen(
         GoalPanel(state = state)
         WeeklyBarsPanel(bars = state.weeklyBars)
         HeatmapPanel(weeks = state.heatmapWeeks)
+        if (state.totalSessions == 0) {
+            Text(
+                text = "Complete a focus session to see your stats.",
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+        if (onLoadDemoData != null) {
+            TextButton(onClick = onLoadDemoData) { Text("Load demo data") }
+        }
     }
 }
 

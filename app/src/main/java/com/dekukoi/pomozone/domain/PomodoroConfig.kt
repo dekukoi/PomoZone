@@ -9,6 +9,7 @@ object PomodoroConfig {
     const val DAILY_GOAL: Int = 4
     const val CYCLE_LENGTH: Int = 4
 
+    const val HEATMAP_WEEKS: Int = 12
     const val HEATMAP_LEVEL_0_MAX: Long = 0L
     const val HEATMAP_LEVEL_1_MAX: Long = 25L
     const val HEATMAP_LEVEL_2_MAX: Long = 50L

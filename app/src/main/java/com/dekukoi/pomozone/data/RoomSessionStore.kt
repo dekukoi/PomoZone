@@ -18,6 +18,19 @@ class RoomSessionStore(
         )
     }
 
+    suspend fun saveDemoSessions(sessions: List<SessionRecord>) {
+        sessionDao.insertDemoSessionsOnce(
+            sessions.mapIndexed { index, session ->
+                SessionEntity(
+                    // Demo rows use negative IDs. Room generates positive IDs for real sessions.
+                    id = -1L - index,
+                    startEpochMilli = session.startInstant.toEpochMilli(),
+                    durationMinutes = session.durationMinutes,
+                )
+            }
+        )
+    }
+
     override fun sessions(): Flow<List<SessionRecord>> {
         return sessionDao.getAllSessions().map { entities ->
             entities.map { entity ->

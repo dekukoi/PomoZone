@@ -65,10 +65,9 @@ object StatsProjection {
             )
         }
 
-        val currentMonday = today.minusDays((today.dayOfWeek.value - 1).toLong())
-        val heatmapStartMonday = currentMonday.minusWeeks(11)
+        val heatmapStartMonday = heatmapStart(today)
 
-        val heatmapWeeks = (0..11).map { weekOffset ->
+        val heatmapWeeks = (0 until PomodoroConfig.HEATMAP_WEEKS).map { weekOffset ->
             val weekMonday = heatmapStartMonday.plusWeeks(weekOffset.toLong())
             val days = (0..6).map { dayOffset ->
                 val date = weekMonday.plusDays(dayOffset.toLong())
@@ -97,6 +96,11 @@ object StatsProjection {
             weeklyBars = weeklyBars,
             heatmapWeeks = heatmapWeeks,
         )
+    }
+
+    internal fun heatmapStart(today: LocalDate): LocalDate {
+        val currentMonday = today.minusDays((today.dayOfWeek.value - 1).toLong())
+        return currentMonday.minusWeeks((PomodoroConfig.HEATMAP_WEEKS - 1).toLong())
     }
 
     private fun computeStreak(activeDays: Set<LocalDate>, today: LocalDate): Int {

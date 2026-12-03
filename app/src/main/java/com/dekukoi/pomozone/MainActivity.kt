@@ -49,6 +49,7 @@ class MainActivity : ComponentActivity() {
                 factory = StatsViewModel.provideFactory(
                     sessionStore = container.sessionStore,
                     clock = container.clock,
+                    loadDemoData = container.loadDemoData,
                 ),
             )
 
