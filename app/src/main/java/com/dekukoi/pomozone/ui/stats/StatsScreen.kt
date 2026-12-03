@@ -59,6 +59,7 @@ fun StatsScreen(
         state = state,
         modifier = modifier,
         onLoadDemoData = viewModel.onLoadDemoData,
+        onUnloadDemoData = viewModel.onUnloadDemoData,
     )
 }
 
@@ -67,6 +68,7 @@ fun StatsScreen(
     modifier: Modifier = Modifier,
     state: StatsModel = StatsModel(),
     onLoadDemoData: (() -> Unit)? = null,
+    onUnloadDemoData: (() -> Unit)? = null,
 ) {
     Column(
         modifier = modifier
@@ -86,8 +88,15 @@ fun StatsScreen(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
-        if (onLoadDemoData != null) {
-            TextButton(onClick = onLoadDemoData) { Text("Load demo data") }
+        if (onLoadDemoData != null || onUnloadDemoData != null) {
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                if (onLoadDemoData != null) {
+                    TextButton(onClick = onLoadDemoData) { Text("Load demo data") }
+                }
+                if (onUnloadDemoData != null) {
+                    TextButton(onClick = onUnloadDemoData) { Text("Unload demo data") }
+                }
+            }
         }
     }
 }

@@ -24,6 +24,9 @@ abstract class SessionDao {
         }
     }
 
+    @Query("DELETE FROM sessions WHERE id < 0")
+    abstract suspend fun deleteDemoSessions()
+
     @Query("SELECT * FROM sessions ORDER BY startEpochMilli ASC")
     abstract fun getAllSessions(): Flow<List<SessionEntity>>
 }

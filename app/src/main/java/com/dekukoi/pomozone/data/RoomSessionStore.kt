@@ -31,6 +31,10 @@ class RoomSessionStore(
         )
     }
 
+    suspend fun deleteDemoSessions() {
+        sessionDao.deleteDemoSessions()
+    }
+
     override fun sessions(): Flow<List<SessionRecord>> {
         return sessionDao.getAllSessions().map { entities ->
             entities.map { entity ->

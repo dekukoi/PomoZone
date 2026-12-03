@@ -50,6 +50,7 @@ class MainActivity : ComponentActivity() {
                     sessionStore = container.sessionStore,
                     clock = container.clock,
                     loadDemoData = container.loadDemoData,
+                    unloadDemoData = container.unloadDemoData,
                 ),
             )
 

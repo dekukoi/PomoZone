@@ -68,7 +68,7 @@ Content scrolls if it does not fit. It never draws behind the bottom bar.
 2. Goal panel: goal ring on the left, on the right a bold "3 of 4" and below it "sessions today".
 3. Weekly panel, title "Last 7 days (minutes)": seven bars, oldest left, today right and highlighted.
 4. Heatmap panel, title "Last 12 weeks", with the legend.
-5. Debug builds only: a "Load demo data" text button at the very bottom.
+5. Debug builds show "Load demo data" and "Unload demo data" text buttons at the very bottom. Unloading preserves completed focus sessions recorded by the timer.
 
 ## Empty state (no sessions yet)
 

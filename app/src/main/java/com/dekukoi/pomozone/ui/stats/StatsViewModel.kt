@@ -19,10 +19,15 @@ class StatsViewModel(
     private val clock: Clock = Clock.systemDefaultZone(),
     private val zoneId: ZoneId = clock.zone,
     loadDemoData: (suspend () -> Unit)? = null,
+    unloadDemoData: (suspend () -> Unit)? = null,
 ) : ViewModel() {
 
     val onLoadDemoData: (() -> Unit)? = loadDemoData?.let { load ->
         { viewModelScope.launch { load() } }
+    }
+
+    val onUnloadDemoData: (() -> Unit)? = unloadDemoData?.let { unload ->
+        { viewModelScope.launch { unload() } }
     }
 
     val state: StateFlow<StatsModel> = sessionStore.sessions()
@@ -49,11 +54,12 @@ class StatsViewModel(
             clock: Clock = Clock.systemDefaultZone(),
             zoneId: ZoneId = clock.zone,
             loadDemoData: (suspend () -> Unit)? = null,
+            unloadDemoData: (suspend () -> Unit)? = null,
         ): ViewModelProvider.Factory =
             object : ViewModelProvider.Factory {
                 @Suppress("UNCHECKED_CAST")
                 override fun <T : ViewModel> create(modelClass: Class<T>): T {
-                    return StatsViewModel(sessionStore, clock, zoneId, loadDemoData) as T
+                    return StatsViewModel(sessionStore, clock, zoneId, loadDemoData, unloadDemoData) as T
                 }
             }
     }

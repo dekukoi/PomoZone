@@ -17,6 +17,7 @@ class AppContainer(
     val timerEngine: TimerEngine = TimerEngine(clock = clock, sessionStore = sessionStore),
     val completionNotifier: CompletionNotifier? = null,
     val loadDemoData: (suspend () -> Unit)? = null,
+    val unloadDemoData: (suspend () -> Unit)? = null,
 ) {
     companion object {
         fun create(context: Context, clock: Clock = Clock.systemDefaultZone()): AppContainer {
@@ -24,8 +25,9 @@ class AppContainer(
             val sessionStore = RoomSessionStore(database.sessionDao())
             val timerEngine = TimerEngine(clock = clock, sessionStore = sessionStore)
             val completionNotifier = CompletionNotifier(context)
+            val isDebuggable = (context.applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE) != 0
             val loadDemoData: (suspend () -> Unit)? =
-                if ((context.applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE) != 0) {
+                if (isDebuggable) {
                     { sessionStore.saveDemoSessions(generateDemoSessions(clock)) }
                 } else {
                     null
@@ -36,6 +38,7 @@ class AppContainer(
                 timerEngine = timerEngine,
                 completionNotifier = completionNotifier,
                 loadDemoData = loadDemoData,
+                unloadDemoData = if (isDebuggable) sessionStore::deleteDemoSessions else null,
             )
         }
     }
